@@ -1,4 +1,3 @@
-# Overview
 ## Kotlin for Android
 
 1. 호환성
@@ -41,7 +40,3 @@ Kotlin 사용하는 주요 기업
 ## What's New in 1.1
 
 ## What's New in 1.2
-
-# Getting Started
-## Basic Syntax
-### Defining packages
