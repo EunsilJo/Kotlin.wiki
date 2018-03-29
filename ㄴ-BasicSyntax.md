@@ -95,5 +95,130 @@ expression 으로서 사용 가능, 함수 본문과 반환 타입을 유추할 
 
 ### Using nullable values and checking for null
 ```
+fun parseInt(str: String): Int? {
+    // ...
+}
+```
+null 값이 가능하다면 nullable 로 명시하여야함
 
+### Using type checks and automatic casts
+```
+if (obj is String) {
+    // `obj` is automatically cast to `String` in this branch
+    return obj.length
+}
+```
+```
+if (obj !is String) return null
+```
+```
+if (obj is String && obj.length > 0) {
+    return obj.length
+}
+```
+is 연산자는 타입을 체크하고 자동 캐스트를 지원함
+
+### Using a for loop
+```
+val items = listOf("apple", "banana", "kiwifruit")
+for (item in items) {
+    println(item)
+}
+```
+```
+for (index in items.indices) {
+    println("item at $index is ${items[index]}")
+}
+```
+
+### Using a while loop
+```
+var index = 0
+while (index < items.size) {
+    println("item at $index is ${items[index]}")
+    index++
+}
+```
+
+### Using when expression
+```
+fun describe(obj: Any): String =
+when (obj) {
+    1          -> "One"
+    "Hello"    -> "Greeting"
+    is Long    -> "Long"
+    !is String -> "Not a string"
+    else       -> "Unknown"
+}
+```
+
+### Using ranges
+```
+val x = 10
+val y = 9
+if (x in 1..y+1) {
+    println("fits in range")
+}
+```
+in 연산자를 이용해 범위 안의 숫자인지 확인 가능
+
+```
+val list = listOf("a", "b", "c")
+
+if (-1 !in 0..list.lastIndex) {
+    println("-1 is out of range")
+}
+if (list.size !in list.indices) {
+    println("list size is out of valid list indices range too")
+}
+```
+범위 밖의 숫자인지 확인
+
+```
+for (x in 1..5) {
+    print(x)
+}
+```
+반복문에 범위 지정
+
+```
+for (x in 1..10 step 2) {
+    print(x)
+}
+println()
+for (x in 9 downTo 0 step 3) {
+    print(x)
+}
+```
+step 함수와 함께 건너뛰기, downTo 함수와 함께 순서 거꾸로 반복 가능
+
+### Using collections
+```
+for (item in items) {
+    println(item)
+}
+```
+collection 배열과 함께 반복문
+
+```
+when {
+    "orange" in items -> println("juicy")
+    "apple" in items -> println("apple is fine too")
+}
+```
+in 연산자로 collection item 체크 가능
+
+```
+fruits
+.filter { it.startsWith("a") }
+.sortedBy { it }
+.map { it.toUpperCase() }
+.forEach { println(it) }
+```
+람다(lambda) 표현식으로 collection item 을 filter, map 체크 가능
+
+### Creating basic classes and their instances:
+```
+val rectangle = Rectangle(5.0, 2.0) //no 'new' keyword required
+val triangle = Triangle(3.0, 4.0, 5.0)
 ```
